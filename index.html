@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Dependence On Fast Food</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f4f4f4;
+margin:0;
+}
+
+header{
+background:#ff5722;
+color:white;
+text-align:center;
+padding:25px;
+}
+
+.container{
+width:80%;
+margin:auto;
+padding:20px;
+}
+
+.search{
+text-align:center;
+margin:25px;
+}
+
+input{
+padding:12px;
+width:260px;
+}
+
+button{
+padding:12px 20px;
+background:#ff5722;
+color:white;
+border:none;
+cursor:pointer;
+}
+
+.card{
+background:white;
+padding:20px;
+margin-top:20px;
+border-radius:10px;
+box-shadow:0 0 10px #aaa;
+}
+
+.green{
+color:green;
+font-weight:bold;
+}
+
+.yellow{
+color:orange;
+font-weight:bold;
+}
+
+.red{
+color:red;
+font-weight:bold;
+}
+
+footer{
+background:#333;
+color:white;
+text-align:center;
+padding:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+
+<header>
+
+<h1>🍔 Dependence On Fast Food</h1>
+
+<p>Know your food before you eat</p>
+
+</header>
+
+
+<div class="container">
+
+
+<div class="search">
+
+<input id="foodInput" placeholder="Enter food name">
+
+<button onclick="searchFood()">Search</button>
+
+</div>
+
+
+<div id="result"></div>
+
+
+</div>
+
+
+
+<script>
+
+
+const foods = {
+
+
+burger:{
+category:"Fast Food",
+ingredients:"Bun, Patty, Cheese, Sauce",
+calories:"295 kcal",
+fat:"12g",
+sugar:"5g",
+protein:"17g",
+rating:"Red - Limit Frequently",
+alternative:"Healthy sandwich"
+},
+
+
+pizza:{
+category:"Fast Food",
+ingredients:"Flour, Cheese, Tomato Sauce",
+calories:"285 kcal",
+fat:"10g",
+sugar:"4g",
+protein:"12g",
+rating:"Yellow - Eat Occasionally",
+alternative:"Vegetable pizza"
+},
+
+
+shawarma:{
+category:"Fast Food",
+ingredients:"Bread, Chicken, Sauce",
+calories:"400 kcal",
+fat:"15g",
+sugar:"3g",
+protein:"25g",
+rating:"Yellow - Moderate",
+alternative:"Grilled wrap"
+},
+
+
+softdrink:{
+category:"Fast Food",
+ingredients:"Water, Sugar, Flavour",
+calories:"150 kcal",
+fat:"0g",
+sugar:"High",
+protein:"0g",
+rating:"Red - Avoid Frequently",
+alternative:"Fresh juice"
+},
+
+
+friedchicken:{
+category:"Fast Food",
+ingredients:"Chicken, Oil, Spices",
+calories:"350 kcal",
+fat:"20g",
+sugar:"Low",
+protein:"25g",
+rating:"Red - Limit",
+alternative:"Grilled chicken"
+},
+
+
+fries:{
+category:"Fast Food",
+ingredients:"Potato, Oil, Salt",
+calories:"365 kcal",
+fat:"17g",
+sugar:"0g",
+protein:"4g",
+rating:"Red - Limit",
+alternative:"Baked fries"
+},
+
+
+noodles:{
+category:"Fast Food",
+ingredients:"Noodles, Sauce, Oil",
+calories:"450 kcal",
+fat:"18g",
+sugar:"6g",
+protein:"10g",
+rating:"Yellow - Moderate",
+alternative:"Veg noodles"
+},
+
+
+pasta:{
+category:"Fast Food",
+ingredients:"Pasta, Cheese, Sauce",
+calories:"350 kcal",
+fat:"14g",
+sugar:"5g",
+protein:"12g",
+rating:"Yellow - Moderate",
+alternative:"Whole wheat pasta"
+},
+
+
+icecream:{
+category:"Fast Food",
+ingredients:"Milk, Sugar, Cream",
+calories:"250 kcal",
+fat:"14g",
+sugar:"20g",
+protein:"5g",
+rating:"Red - Limit",
+alternative:"Fruit yogurt"
+},
+
+
+donut:{
+category:"Fast Food",
+ingredients:"Flour, Sugar, Oil",
+calories:"300 kcal",
+fat:"15g",
+sugar:"18g",
+protein:"4g",
+rating:"Red - Limit",
+alternative:"Healthy snack"
+},
+
+
+pani_puri:{
+category:"Fast Food",
+ingredients:"Puri, Potato, Spiced Water",
+calories:"180 kcal",
+fat:"6g",
+sugar:"5g",
+protein:"4g",
+rating:"Yellow - Eat Occasionally",
+alternative:"Homemade pani puri"
+},
+
+
+masala_puri:{
+category:"Fast Food",
+ingredients:"Puri, Peas, Masala",
+calories:"250 kcal",
+fat:"10g",
+sugar:"6g",
+protein:"7g",
+rating:"Yellow - Moderate",
+alternative:"Homemade masala puri"
+},
+
+
+bhel_puri:{
+category:"Fast Food",
+ingredients:"Puffed Rice, Onion, Chutney",
+calories:"200 kcal",
+fat:"5g",
+sugar:"7g",
+protein:"5g",
+rating:"Yellow - Better Option",
+alternative:"Low chutney bhel"
+},
+
+
+sandwich:{
+category:"Fast Food",
+ingredients:"Bread, Vegetables, Cheese",
+calories:"250 kcal",
+fat:"8g",
+sugar:"4g",
+protein:"10g",
+rating:"Yellow - Moderate",
+alternative:"Healthy sandwich"
+},
+
+
+momos:{
+category:"Fast Food",
+ingredients:"Flour, Vegetables, Filling",
+calories:"220 kcal",
+fat:"7g",
+sugar:"2g",
+protein:"8g",
+rating:"Yellow - Moderate",
+alternative:"Steamed momos"
+},
+
+
+
+fruits:{
+category:"Healthy Food",
+ingredients:"Vitamins, Minerals, Fiber",
+calories:"80 kcal",
+fat:"Low",
+sugar:"Natural",
+protein:"1g",
+rating:"Green - Healthy",
+alternative:"Fresh fruits"
+},
+
+
+vegetables:{
+category:"Healthy Food",
+ingredients:"Fiber, Vitamins",
+calories:"50 kcal",
+fat:"Low",
+sugar:"Low",
+protein:"3g",
+rating:"Green - Healthy",
+alternative:"Daily vegetables"
+},
+
+
+meals:{
+category:"Healthy Food",
+ingredients:"Rice, Vegetables, Protein",
+calories:"500 kcal",
+fat:"Moderate",
+sugar:"Low",
+protein:"Good",
+rating:"Green - Balanced",
+alternative:"Home meals"
+},
+
+
+dryfruits:{
+category:"Healthy Food",
+ingredients:"Almonds, Nuts, Seeds",
+calories:"High",
+fat:"Healthy Fat",
+sugar:"Low",
+protein:"High",
+rating:"Green - Nutritious",
+alternative:"Small quantity"
+},
+
+
+homemadefood:{
+category:"Healthy Food",
+ingredients:"Fresh home ingredients",
+calories:"Depends",
+fat:"Controlled",
+sugar:"Controlled",
+protein:"Good",
+rating:"Green - Safe",
+alternative:"Prefer homemade"
+},
+
+
+eggs:{
+category:"Healthy Food",
+ingredients:"Egg Protein",
+calories:"70 kcal",
+fat:"5g",
+sugar:"Low",
+protein:"6g",
+rating:"Green - Protein Rich",
+alternative:"Boiled egg"
+},
+
+
+fish:{
+category:"Healthy Food",
+ingredients:"Fish, Omega 3",
+calories:"200 kcal",
+fat:"Healthy",
+sugar:"Low",
+protein:"High",
+rating:"Green - Healthy",
+alternative:"Grilled fish"
+},
+
+
+salad:{
+category:"Healthy Food",
+ingredients:"Vegetables, Fiber",
+calories:"100 kcal",
+fat:"Low",
+sugar:"Low",
+protein:"Moderate",
+rating:"Green - Healthy",
+alternative:"Fresh salad"
+},
+
+
+soup:{
+category:"Healthy Food",
+ingredients:"Vegetables, Water, Spices",
+calories:"80 kcal",
+fat:"Low",
+sugar:"Low",
+protein:"Moderate",
+rating:"Green - Healthy",
+alternative:"Vegetable soup"
+},
+
+
+oats:{
+category:"Healthy Food",
+ingredients:"Oats, Milk, Fiber",
+calories:"150 kcal",
+fat:"Low",
+sugar:"Low",
+protein:"High",
+rating:"Green - Healthy",
+alternative:"Healthy breakfast"
+}
+
+
+};
+
+
+
+function searchFood(){
+
+let name=document.getElementById("foodInput").value.toLowerCase();
+
+let result=document.getElementById("result");
+
+
+if(foods[name]){
+
+let f=foods[name];
+
+let color="yellow";
+
+
+if(f.rating.includes("Green"))
+color="green";
+
+
+if(f.rating.includes("Red"))
+color="red";
+
+
+result.innerHTML=`
+
+<div class="card">
+
+<h2>${name.toUpperCase()}</h2>
+
+<p><b>Category:</b> ${f.category}</p>
+
+<p><b>Ingredients:</b> ${f.ingredients}</p>
+
+<p><b>Calories:</b> ${f.calories}</p>
+
+<p><b>Fat:</b> ${f.fat}</p>
+
+<p><b>Sugar:</b> ${f.sugar}</p>
+
+<p><b>Protein:</b> ${f.protein}</p>
+
+<p class="${color}">
+<b>Health Rating:</b> ${f.rating}
+</p>
+
+<p><b>Better Option:</b> ${f.alternative}</p>
+
+</div>`;
+
+}
+
+else{
+
+result.innerHTML=
+"<div class='card'><h3>Food not found</h3><p>Try burger, pizza, pani_puri, fruits, meals</p></div>";
+
+}
+
+}
+
+
+</script>
+
+
+<footer>
+
+© 2026 Dependence On Fast Food Project
+
+</footer>
+
+
+</body>
+</html>
